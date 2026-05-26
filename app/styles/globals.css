@@ -235,6 +235,26 @@
   .bg-accent-orange-light {
     background-color: var(--color-accent-orange-light);
   }
+
+  /* Accent Text Colors */
+  .text-accent-blue {
+    color: var(--color-accent-blue);
+  }
+  .text-accent-blue-light {
+    color: var(--color-accent-blue-light);
+  }
+  .text-accent-yellow {
+    color: var(--color-accent-yellow);
+  }
+  .text-accent-yellow-light {
+    color: var(--color-accent-yellow-light);
+  }
+  .text-accent-orange {
+    color: var(--color-accent-orange);
+  }
+  .text-accent-orange-light {
+    color: var(--color-accent-orange-light);
+  }
 }
 
 /* Toast Error Styles */

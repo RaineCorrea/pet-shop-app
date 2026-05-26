@@ -47,9 +47,7 @@ next-env.d.ts
 /pgdata
 
 # generated
-src/generated/
-
-/app/generated/prisma
+/generated
 
 # claude
 CLAUDE.md
