@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx prisma *)",
+      "Bash(npm run *)",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":3000\")",
+      "Bash(taskkill *)",
+      "Bash(findstr \"LISTENING\")",
+      "Bash(findstr \":300[0-9]\")",
+      "WebSearch",
+      "Bash(npm install *)",
+      "Bash(curl *)",
+      "Bash(findstr \"127.0.0.1\")",
+      "Bash(findstr \":300\")",
+      "Bash(tasklist)",
+      "Bash(findstr \"13656\")",
+      "Bash(docker exec *)",
+      "Bash(awk '{print $2}')",
+      "Bash(xargs -r kill)",
+      "Bash(awk '{print $5}')",
+      "Bash(xargs -I {} taskkill //PID {} //F)",
+      "Bash(git restore *)",
+      "Bash(findstr :3000)",
+      "Bash(cmd *)"
+    ]
+  }
+}
