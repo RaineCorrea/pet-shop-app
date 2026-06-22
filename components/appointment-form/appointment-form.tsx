@@ -44,7 +44,7 @@ import {
   SelectValue,
 } from '../ui/select';
 import { toast } from 'sonner';
-import { createAppointment } from '@/app/actions';
+import { createAppointment, updateAppointment } from '@/app/actions';
 import { useEffect, useState } from 'react';
 import { Appointment } from '@/app/types/appointment';
 
@@ -90,7 +90,6 @@ export const AppointmentForm = ({
   children,
 }: AppointmentFormProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
 
   const form = useForm<AppointFormValues>({
     resolver: zodResolver(appointmentFormSchema),
@@ -110,35 +109,38 @@ export const AppointmentForm = ({
     const scheduleAt = new Date(data.scheduleAt);
     scheduleAt.setHours(Number(hour), Number(minute), 0, 0);
 
-    const result = await createAppointment({
-      ...data,
-      scheduleAt,
-    });
+    const isEdit = !!appointment?.id;
+
+    const result = isEdit
+      ? await updateAppointment(appointment.id, {
+          ...data,
+          scheduleAt,
+        })
+      : await createAppointment({
+          ...data,
+          scheduleAt,
+        });
 
     if (result?.error) {
       toast.error(result.error);
       return;
     }
 
-    toast.success(`Agendamento criado com sucesso!`);
+    toast.success(
+      `Agendamento ${isEdit ? 'atualizado' : 'criado'} com sucesso!`
+    );
 
     setIsOpen(false);
     form.reset();
   };
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  useEffect(() => {
     form.reset(appointment);
   }, [appointment, form]);
 
   return (
-    <Dialog open={isMounted ? isOpen : false} onOpenChange={setIsOpen}>
-      {isMounted && children && (
-        <DialogTrigger asChild>{children}</DialogTrigger>
-      )}
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      {children && <DialogTrigger asChild>{children}</DialogTrigger>}
 
       <DialogContent
         variant="appointment"

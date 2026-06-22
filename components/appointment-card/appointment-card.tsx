@@ -1,3 +1,5 @@
+'use client';
+
 import { cn } from '@/lib/utils';
 import { AppointmentForm } from '../appointment-form/appointment-form';
 import { Button } from '../ui/button';
