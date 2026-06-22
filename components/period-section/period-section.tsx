@@ -1,6 +1,6 @@
-import { AppointmentPeriod } from '../../app/types/appointment';
 import { Cloudy, Moon, Sun } from 'lucide-react';
 import { AppointmentCard } from '../appointment-card/appointment-card';
+import { AppointmentPeriod } from '@/app/types/appointment';
 
 type PeriodSectionProps = {
   period: AppointmentPeriod;
@@ -40,7 +40,9 @@ export const PeriodSection = ({ period }: PeriodSectionProps) => {
           </div>
         </div>
       ) : (
-        <p>Nenhum agendamento para este período</p>
+        <p className="text-paragraph-small-size text-content-secondary p-5">
+          Nenhum agendamento para este período
+        </p>
       )}
     </section>
   );
