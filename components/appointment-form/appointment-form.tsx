@@ -45,7 +45,8 @@ import {
 } from '../ui/select';
 import { toast } from 'sonner';
 import { createAppointment } from '@/app/actions';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Appointment } from '@/app/types/appointment';
 
 const appointmentFormSchema = z
   .object({
@@ -79,8 +80,17 @@ const appointmentFormSchema = z
 
 type AppointFormValues = z.infer<typeof appointmentFormSchema>;
 
-export const AppointmentForm = () => {
+type AppointmentFormProps = {
+  appointment?: Appointment;
+  children?: React.ReactNode;
+};
+
+export const AppointmentForm = ({
+  appointment,
+  children,
+}: AppointmentFormProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   const form = useForm<AppointFormValues>({
     resolver: zodResolver(appointmentFormSchema),
@@ -116,11 +126,23 @@ export const AppointmentForm = () => {
     form.reset();
   };
 
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    form.reset(appointment);
+  }, [appointment, form]);
+
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button variant="brand">Novo Agendamento</Button>
-      </DialogTrigger>
+    <Dialog
+      open={isMounted ? isOpen : false}
+      onOpenChange={setIsOpen}
+      suppressHydrationWarning
+    >
+      {isMounted && children && (
+        <DialogTrigger asChild>{children}</DialogTrigger>
+      )}
 
       <DialogContent
         variant="appointment"
