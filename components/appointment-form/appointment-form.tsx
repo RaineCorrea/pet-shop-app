@@ -135,11 +135,7 @@ export const AppointmentForm = ({
   }, [appointment, form]);
 
   return (
-    <Dialog
-      open={isMounted ? isOpen : false}
-      onOpenChange={setIsOpen}
-      suppressHydrationWarning
-    >
+    <Dialog open={isMounted ? isOpen : false} onOpenChange={setIsOpen}>
       {isMounted && children && (
         <DialogTrigger asChild>{children}</DialogTrigger>
       )}
