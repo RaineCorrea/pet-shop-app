@@ -1,9 +1,9 @@
-import { Appointment as AppointmentPrisma } from '@/generated/prisma';
 import {
   Appointment,
   AppointmentPeriod,
   AppointmentPeriodDay,
-} from '../../app/types/appointment';
+} from '@/app/types/appointment';
+import { Appointment as AppointmentPrisma } from '@/generated/prisma';
 
 export const getPeriod = (hour: number): AppointmentPeriodDay => {
   if (hour >= 9 && hour < 12) return 'morning';
@@ -54,4 +54,16 @@ export function groupAppointmentByPeriod(
       appointments: eveningAppointments,
     },
   ];
+}
+
+export function calculatePeriod(hour: number) {
+  const isMorning = hour >= 9 && hour < 12;
+  const isAfternoon = hour >= 13 && hour < 18;
+  const isEvening = hour >= 19 && hour < 21;
+
+  return {
+    isMorning,
+    isAfternoon,
+    isEvening,
+  };
 }
